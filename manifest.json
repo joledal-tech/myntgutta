@@ -1,0 +1,19 @@
+{
+  "name": "Myntgutta — Norsk Myntplattform",
+  "short_name": "Myntgutta",
+  "description": "Norsk myntplattform for web og mobil: katalog, hurtig-avhuking, foto + AI, fysisk albumkart, bytte-radar og forsikringsrapport.",
+  "lang": "nb",
+  "start_url": "./prototype.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F5F4F0",
+  "theme_color": "#165370",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

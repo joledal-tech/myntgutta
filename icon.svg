@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Myntgutta ikon">
+  <rect width="512" height="512" rx="112" fill="#171A1F" />
+  <circle cx="256" cy="256" r="184" fill="#165370" />
+  <circle cx="256" cy="256" r="166" fill="none" stroke="#67BFE3" stroke-width="9" />
+  <circle cx="256" cy="256" r="134" fill="none" stroke="#F5F4F0" stroke-width="4" stroke-dasharray="10 10" opacity="0.65" />
+  <circle cx="256" cy="256" r="46" fill="#171A1F" stroke="#F0A854" stroke-width="8" />
+  <path d="M180 144h152l-18 42H198l-18-42Z" fill="#F5F4F0" opacity="0.94" />
+  <circle cx="204" cy="134" r="10" fill="#F0A854" />
+  <circle cx="256" cy="126" r="12" fill="#F0A854" />
+  <circle cx="308" cy="134" r="10" fill="#F0A854" />
+  <path d="M150 356c28 24 66 38 106 38s78-14 106-38" fill="none" stroke="#F5F4F0" stroke-width="10" stroke-linecap="round" opacity="0.9" />
+</svg>
