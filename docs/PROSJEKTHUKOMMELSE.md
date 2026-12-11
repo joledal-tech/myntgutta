@@ -84,3 +84,4 @@ Appen ligger i [`prototype.html`](../prototype.html) (bygget fra [`src/app.templ
 - [`teknisk_konseptforslag_myntgutta.md`](teknisk_konseptforslag_myntgutta.md) — teknisk arkitektur, datamodell (Norge → Global), faseplan og driftskostnader.
 - [`myntanalyse_norske.md`](myntanalyse_norske.md) — 16/16 identifiserte norske mynter fra Arves testbrett (`IMG_9122` / `IMG_9123`).
 - [`myntanalyse.md`](myntanalyse.md) — 18 blandede mynter fra testbilde `IMG_9115.jpeg`.
+- [`markedsanalyse_facebook_grupper.md`](markedsanalyse_facebook_grupper.md) — vurdering av Facebook-grupper (offentlige vs. private, GDPR, verktøy og anbefalt semi-manuell AI-analyse etter spørsmål fra Arve).
