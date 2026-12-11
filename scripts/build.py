@@ -2,26 +2,23 @@
 """
 Deterministic builder for Myntgutta Norge v1 platform.
 Reads src/app.template.html + real base64 coin cutouts from index.html and outputs:
-  1. Standalone Web + PWA: /home/antigravity/myntgutta/prototype.html
-  2. Antigravity Artifact: .../myntgutta_v1_prototype.html
+  1. Standalone Web + PWA: <repo>/prototype.html
+  2. Optional Antigravity Artifact (via --artifact or MYNTGUTTA_ARTIFACT_PATH)
 Also validates JS syntax with `node --check` and enforces generative_ui CSS rules on the artifact.
 """
 
+import argparse
 import json
 import os
 import re
 import subprocess
 import tempfile
 
-REPO_DIR = "/home/antigravity/myntgutta"
+REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE_PATH = os.path.join(REPO_DIR, "src", "app.template.html")
 INDEX_PATH = os.path.join(REPO_DIR, "index.html")
 STANDALONE_PATH = os.path.join(REPO_DIR, "prototype.html")
-ARTIFACT_PATH = (
-    "/home/antigravity/.gemini/jetski/brain/v1/default/"
-    "jetski_remote_agents_3p_devbox/7351ab9d-4bca-4ce1-a2aa-af19d0e3a1bd/"
-    "myntgutta_v1_prototype.html"
-)
+DEFAULT_ARTIFACT_PATH = os.environ.get("MYNTGUTTA_ARTIFACT_PATH", "").strip()
 
 ARTIFACT_HEAD = '<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>'
 
@@ -215,6 +212,15 @@ def check_placeholders(html: str, label: str) -> None:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Build Myntgutta prototype.html")
+    parser.add_argument(
+        "--artifact",
+        default=DEFAULT_ARTIFACT_PATH,
+        help="Optional output path for the Antigravity artifact HTML",
+    )
+    args = parser.parse_args()
+    artifact_path = (args.artifact or "").strip()
+
     with open(TEMPLATE_PATH, "r", encoding="utf-8") as f:
         tpl = f.read()
 
@@ -239,10 +245,19 @@ def main() -> None:
 
     with open(STANDALONE_PATH, "w", encoding="utf-8") as f:
         f.write(standalone_html)
-    with open(ARTIFACT_PATH, "w", encoding="utf-8") as f:
-        f.write(artifact_html)
 
-    print(f"Bygg OK: prototype.html ({len(standalone_html):,} B) og myntgutta_v1_prototype.html ({len(artifact_html):,} B)")
+    if artifact_path:
+        parent_dir = os.path.dirname(os.path.abspath(artifact_path))
+        if parent_dir:
+            os.makedirs(parent_dir, exist_ok=True)
+        with open(artifact_path, "w", encoding="utf-8") as f:
+            f.write(artifact_html)
+        print(
+            f"Bygg OK: prototype.html ({len(standalone_html):,} B) og "
+            f"{artifact_path} ({len(artifact_html):,} B)"
+        )
+    else:
+        print(f"Bygg OK: prototype.html ({len(standalone_html):,} B)")
 
 
 if __name__ == "__main__":
