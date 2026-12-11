@@ -148,7 +148,7 @@
                 </svg>
               </div>
               <div class="flex items-baseline gap-1.5 min-w-0 truncate">
-                <h1 class="text-sm sm:text-base font-semibold tracking-tight shrink-0">Myntgutta</h1>
+                <h1 class="text-base sm:text-[17px] font-bold tracking-tight shrink-0">Myntgutta</h1>
                 <span class="text-xs text-[var(--muted-foreground)] shrink-0">·</span>
                 <span id="active-user-badge" class="text-xs text-[var(--muted-foreground)] truncate">Arve</span>
               </div>
@@ -1052,7 +1052,7 @@
         .replace(' Krone', ' kr')
         .replace(' Øre', ' ø');
       inner = `
-        <div style="${dimStyle}" class="${px ? '' : sizeCls} rounded-full bg-[var(--secondary)] border-2 ${isGold ? 'border-[var(--warning)]' : isSilver ? 'border-[var(--primary)]' : 'border-[var(--border)]'} flex flex-col items-center justify-center font-mono select-none shrink-0">
+        <div style="${dimStyle}" class="${px ? '' : sizeCls} rounded-full bg-[var(--secondary)] border-2 ${isGold ? 'border-[var(--warning)]' : isSilver ? 'border-[var(--primary)]' : 'border-[var(--border)]'} flex flex-col items-center justify-center tabular-nums select-none shrink-0">
           <span class="text-xs font-bold leading-tight">${esc(shortDen)}</span>
           <span class="text-xs text-[var(--muted-foreground)] leading-tight">${esc(item.year)}</span>
         </div>
@@ -1122,7 +1122,7 @@
               active
                 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]'
                 : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
-            }">${acc.name} <span class="font-mono opacity-80">(${cnt})</span></button>
+            }">${acc.name} <span class="tabular-nums opacity-75">(${cnt})</span></button>
         `;
       }).join('');
     }
@@ -1159,7 +1159,7 @@
     el.innerHTML = `
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-8 space-y-6">
         <div class="max-w-2xl space-y-2">
-          <div class="inline-flex items-center gap-2 text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--foreground)]">
+          <div class="inline-flex items-center gap-2 text-xs tabular-nums px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--foreground)]">
             <span>Testmodus for ${esc(curAcc.fullName)}</span>
             <span>·</span>
             <span>${state.items.length} mynter klare</span>
@@ -1183,7 +1183,7 @@
                       <div class="text-xs font-medium text-[var(--muted-foreground)]">${esc(meta.badge)}</div>
                       <h3 class="text-lg font-semibold mt-0.5">${esc(meta.label)}</h3>
                     </div>
-                    ${isDefaultForUser ? `<span class="text-xs font-mono px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--primary)] font-semibold shrink-0">${esc(curAcc.name)}s valg</span>` : ''}
+                    ${isDefaultForUser ? `<span class="text-xs px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--primary)] font-semibold shrink-0">${esc(curAcc.name)}s valg</span>` : ''}
                   </div>
 
                   <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${esc(meta.tagline)}</p>
@@ -1253,30 +1253,30 @@
         ${kpis.map(([label, val, hint]) => `
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5 flex items-baseline justify-between gap-2">
             <span class="text-xs text-[var(--muted-foreground)] truncate">${label}</span>
-            <span class="text-xs font-semibold font-mono tabular-nums shrink-0" title="${esc(hint)}">${val}</span>
+            <span class="text-xs font-semibold tabular-nums shrink-0" title="${esc(hint)}">${val}</span>
           </div>
         `).join('')}
       </div>
     `;
     const mobileKpi = isJunior
       ? `
-        <div class="kpi-mobile items-center justify-between gap-2 text-xs font-mono tabular-nums bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5">
-          <span><strong>${st.total}</strong> skatter</span>
+        <div class="kpi-mobile items-center justify-between gap-2 text-xs tabular-nums bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-1.5">
+          <span><strong class="font-semibold text-[var(--foreground)]">${st.total}</strong> <span class="text-[var(--muted-foreground)]">skatter</span></span>
           <span class="text-[var(--muted-foreground)]">·</span>
-          <span><strong>${st.unique}</strong> årganger</span>
+          <span><strong class="font-semibold text-[var(--foreground)]">${st.unique}</strong> <span class="text-[var(--muted-foreground)]">årganger</span></span>
           <span class="text-[var(--muted-foreground)]">·</span>
-          <span><strong>${st.pct}%</strong> mål</span>
+          <span><strong class="font-semibold text-[var(--foreground)]">${st.pct}%</strong> <span class="text-[var(--muted-foreground)]">mål</span></span>
         </div>
       `
       : `
-        <div class="kpi-mobile items-center justify-between gap-2 text-xs font-mono tabular-nums bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-1.5">
-          <span><strong>${st.total}</strong> stk</span>
+        <div class="kpi-mobile items-center justify-between gap-2 text-xs tabular-nums bg-[var(--background)] border border-[var(--border)] rounded-xl px-3 py-1.5">
+          <span><strong class="font-semibold text-[var(--foreground)]">${st.total}</strong> <span class="text-[var(--muted-foreground)]">stk</span></span>
           <span class="text-[var(--muted-foreground)]">·</span>
-          <span><strong>${st.dupCount}</strong> bytte</span>
+          <span><strong class="font-semibold text-[var(--foreground)]">${st.dupCount}</strong> <span class="text-[var(--muted-foreground)]">bytte</span></span>
           <span class="text-[var(--muted-foreground)]">·</span>
-          <span><strong>${st.pct}%</strong> mål</span>
+          <span><strong class="font-semibold text-[var(--foreground)]">${st.pct}%</strong> <span class="text-[var(--muted-foreground)]">mål</span></span>
           <span class="text-[var(--muted-foreground)]">·</span>
-          <strong class="text-[var(--primary)]">${st.totalVal.toLocaleString('nb-NO')} kr</strong>
+          <strong class="font-semibold text-[var(--primary)]">${st.totalVal.toLocaleString('nb-NO')} kr</strong>
         </div>
       `;
 
@@ -1404,7 +1404,7 @@
                   }">${label}</button>
               `).join('')}
             </div>
-            <span class="text-xs font-mono text-[var(--muted-foreground)] shrink-0">${list.length}/${state.items.length}</span>
+            <span class="text-xs tabular-nums text-[var(--muted-foreground)] shrink-0">${list.length}/${state.items.length}</span>
           </div>
         </div>
 
@@ -1444,11 +1444,11 @@
               return `
                 <article class="coin-card bg-[var(--card)] border border-[var(--border)] ${cardRadius} p-3.5 flex flex-col justify-between gap-3">
                   <div class="space-y-2.5">
-                    <div class="flex items-start justify-between gap-2 text-xs">
-                      <span class="font-mono text-[var(--muted-foreground)]">${esc(item.uid)}</span>
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                      <span class="font-mono text-[11px] tracking-wide text-[var(--muted-foreground)]">${esc(item.uid)}</span>
                       ${isJunior
-                        ? `<span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] font-medium">${esc(juniorConditionLabel(item.grade))}</span>`
-                        : `<span class="font-semibold ${stMeta.cls}">${stMeta.label}</span>`
+                        ? `<span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[11px] font-medium">${esc(juniorConditionLabel(item.grade))}</span>`
+                        : `<span class="text-[11px] font-semibold ${stMeta.cls}">${stMeta.label}</span>`
                       }
                     </div>
 
@@ -1459,7 +1459,7 @@
                         ${coinVisual(item, 'w-24 h-24', isRev, { maxPx: 92, staged: true })}
                       </button>
                       <div class="w-full flex items-center justify-between text-xs text-[var(--muted-foreground)]">
-                        <span class="font-mono">Ø ${esc(item.diameter)} mm</span>
+                        <span class="tabular-nums font-medium">Ø ${esc(item.diameter)} mm</span>
                         ${getImg(item.obvKey) ? `
                           <button type="button" data-action="flip-coin" data-uid="${item.uid}" class="hover:text-[var(--primary)] font-medium">
                             ${isRev ? 'Bakside · Snu ↻' : 'Forside · Snu ↻'}
@@ -1469,7 +1469,7 @@
                     </div>
 
                     <div class="space-y-0.5">
-                      <h3 class="text-sm font-semibold text-[var(--foreground)]">${esc(item.denom)} · ${esc(item.yearLabel || item.year)}</h3>
+                      <h3 class="text-[15px] font-bold tracking-tight text-[var(--foreground)]">${esc(item.denom)} · ${esc(item.yearLabel || item.year)}</h3>
                       <div class="text-xs text-[var(--muted-foreground)]">${esc(item.regent)} · ${esc(item.metal)}</div>
                     </div>
 
@@ -1479,13 +1479,13 @@
                       </div>
                     ` : state.tier === 'proff' ? `
                       <div class="space-y-1.5">
-                        <div class="grid grid-cols-3 gap-1.5 bg-[var(--background)] border border-[var(--border)] rounded-xl p-2 text-xs font-mono tabular-nums">
-                          <div><span class="text-[var(--muted-foreground)] block font-sans">Grad</span><strong>${esc(item.grade)} (${GRADE_TO_SHELDON[item.grade] || '–'})</strong></div>
-                          <div><span class="text-[var(--muted-foreground)] block font-sans">Mål</span><strong>${item.diameter}mm</strong></div>
-                          <div><span class="text-[var(--muted-foreground)] block font-sans">Verdi</span><strong class="text-[var(--primary)]">${formatValueNok(item.estValue)}</strong></div>
+                        <div class="grid grid-cols-3 gap-1.5 bg-[var(--background)] border border-[var(--border)] rounded-xl p-2 text-xs tabular-nums">
+                          <div><span class="text-[var(--muted-foreground)] block">Grad</span><strong>${esc(item.grade)} (${GRADE_TO_SHELDON[item.grade] || '–'})</strong></div>
+                          <div><span class="text-[var(--muted-foreground)] block">Mål</span><strong>${item.diameter}mm</strong></div>
+                          <div><span class="text-[var(--muted-foreground)] block">Verdi</span><strong class="text-[var(--primary)]">${formatValueNok(item.estValue)}</strong></div>
                         </div>
                         ${melt.isPrecious ? `
-                          <div class="text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between">
+                          <div class="text-xs tabular-nums px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] flex items-center justify-between">
                             <span>Smelteverdi (${melt.pureGrams}g ${melt.metalLabel.toLowerCase()})</span>
                             <strong>${melt.nok.toLocaleString('nb-NO')} kr</strong>
                           </div>
@@ -1494,7 +1494,7 @@
                     ` : `
                       <div class="flex items-center justify-between text-xs bg-[var(--background)] border border-[var(--border)] rounded-xl px-2.5 py-2">
                         <span class="text-[var(--muted-foreground)] truncate">${alb ? `${esc(alb.name.split('·')[0].trim())} · ${item.slot || 'Løs'}` : 'Ikke plassert'}</span>
-                        <span class="font-mono font-semibold shrink-0">Grad ${esc(item.grade)} · ${formatValueNok(item.estValue)}</span>
+                        <span class="tabular-nums shrink-0"><span class="font-semibold text-[var(--foreground)]">Grad ${esc(item.grade)}</span> <span class="text-[var(--muted-foreground)]">·</span> <span class="font-semibold text-[var(--primary)]">${formatValueNok(item.estValue)}</span></span>
                       </div>
                     `}
                   </div>
@@ -1549,7 +1549,7 @@
                     <th class="p-3"><button type="button" data-action="col-sort" data-sort="grade_best" class="font-semibold hover:text-[var(--foreground)]">Grad</button></th>
                     ${state.tier !== 'junior' ? `
                       <th class="p-3">Status</th>
-                      <th class="p-3"><button type="button" data-action="col-sort" data-sort="value_desc" class="font-semibold hover:text-[var(--foreground)]">Verdi ↕</button></th>
+                      <th class="p-3 text-right"><button type="button" data-action="col-sort" data-sort="value_desc" class="font-semibold hover:text-[var(--foreground)]">Verdi ↕</button></th>
                     ` : ''}
                     <th class="p-3">Album / Lomme</th>
                     <th class="p-3 text-right">Kort</th>
@@ -1563,7 +1563,7 @@
                     return `
                       <tr class="border-b border-[var(--border)] hover:bg-[var(--background)] transition">
                         <td class="p-3"><input type="checkbox" ${checked ? 'checked' : ''} data-action="toggle-select-uid" data-uid="${item.uid}" aria-label="Velg ${esc(item.uid)}" /></td>
-                        <td class="p-3 font-mono text-[var(--muted-foreground)]">${esc(item.uid)}</td>
+                        <td class="p-3 font-mono text-[11px] tracking-wide text-[var(--muted-foreground)]">${esc(item.uid)}</td>
                         <td class="p-3">
                           <div class="flex items-center gap-2">
                             ${coinVisual(item, 'w-7 h-7', false)}
@@ -1573,12 +1573,12 @@
                             </div>
                           </div>
                         </td>
-                        <td class="p-3 font-mono font-semibold">${esc(item.year)}</td>
+                        <td class="p-3 tabular-nums font-semibold">${esc(item.year)}</td>
                         <td class="p-3">${esc(item.regent)}</td>
-                        <td class="p-3 font-mono">${esc(item.grade)}${state.tier === 'proff' ? ` <span class="text-[var(--muted-foreground)]">(${GRADE_TO_SHELDON[item.grade] || '–'})</span>` : ''}</td>
+                        <td class="p-3 tabular-nums">${esc(item.grade)}${state.tier === 'proff' ? ` <span class="text-[var(--muted-foreground)]">(${GRADE_TO_SHELDON[item.grade] || '–'})</span>` : ''}</td>
                         ${state.tier !== 'junior' ? `
                           <td class="p-3 font-semibold ${stMeta.cls}">${stMeta.label}</td>
-                          <td class="p-3 font-mono font-semibold">${formatValueNok(item.estValue)}</td>
+                          <td class="p-3 text-right tabular-nums font-semibold">${formatValueNok(item.estValue)}</td>
                         ` : ''}
                         <td class="p-3 text-[var(--muted-foreground)]">${alb ? `${esc(alb.name.split('·')[0].trim())} · ${esc(item.slot || 'Løs')}` : 'Innboks'}</td>
                         <td class="p-3 text-right"><button type="button" data-action="open-coin" data-uid="${item.uid}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)] font-medium">Åpne</button></td>
@@ -1756,7 +1756,7 @@
                   }">
                   <div class="flex items-center justify-between gap-1.5">
                     <span class="text-xs font-semibold truncate">${esc(a.name)}</span>
-                    <span class="text-xs font-mono px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${esc(a.type || 'Album')}</span>
+                    <span class="text-xs px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${esc(a.type || 'Album')}</span>
                   </div>
                   <div class="text-xs text-[var(--muted-foreground)] mt-0.5">${cnt} / ${cap} lommer fylt</div>
                 </button>
@@ -1774,13 +1774,13 @@
               <h2 class="text-base font-semibold">${esc(alb.name)} · Side 1</h2>
               <p class="text-xs text-[var(--muted-foreground)]">${esc(alb.desc)} — klikk en mynt for detaljer eller en ledig lomme for å plassere.</p>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--secondary)]">${itemsInAlbum.length} av ${slots.length} lommer</span>
+            <span class="text-xs tabular-nums px-2.5 py-1 rounded-lg bg-[var(--secondary)]">${itemsInAlbum.length} av ${slots.length} lommer</span>
           </div>
 
           ${state.placingSlot && state.placingSlot.albumId === alb.id ? `
             <div class="bg-[var(--background)] border border-[var(--primary)] rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between text-xs">
-                <span class="font-semibold">Velg mynt å legge i lomme <span class="font-mono text-[var(--primary)]">${state.placingSlot.slot}</span>:</span>
+                <span class="font-semibold">Velg mynt å legge i lomme <span class="tabular-nums text-[var(--primary)]">${state.placingSlot.slot}</span>:</span>
                 <button type="button" data-action="cancel-place" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Avbryt ✕</button>
               </div>
               ${unplaced.length ? `
@@ -1788,7 +1788,7 @@
                   ${unplaced.slice(0, 12).map(u => `
                     <button type="button" data-action="confirm-place" data-uid="${u.uid}"
                       class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)]">
-                      ${esc(u.denom)} ${esc(u.year)} <span class="font-mono text-[var(--muted-foreground)]">(${u.uid})</span>
+                      ${esc(u.denom)} ${esc(u.year)} <span class="font-mono text-[11px] text-[var(--muted-foreground)]">(${u.uid})</span>
                     </button>
                   `).join('')}
                 </div>
@@ -1803,8 +1803,8 @@
                 return `
                   <button type="button" data-action="open-coin" data-uid="${coin.uid}"
                     class="pocket-cell text-left bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 flex flex-col items-center gap-2">
-                    <div class="w-full flex items-center justify-between text-xs font-mono text-[var(--muted-foreground)]">
-                      <span>${slot}</span><span>${coin.uid}</span>
+                    <div class="w-full flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+                      <span class="tabular-nums font-medium">${slot}</span><span class="font-mono text-[11px] tracking-wide">${coin.uid}</span>
                     </div>
                     <div class="coin-stage w-full rounded-lg py-2 flex items-center justify-center min-h-[72px]">
                       ${coinVisual(coin, 'w-16 h-16', false, 60)}
@@ -1819,7 +1819,7 @@
               return `
                 <button type="button" data-action="start-place" data-album="${alb.id}" data-slot="${slot}"
                   class="pocket-cell bg-[var(--background)] border border-dashed border-[var(--border)] rounded-xl p-3 min-h-[142px] flex flex-col items-center justify-center gap-1.5 text-[var(--muted-foreground)] hover:text-[var(--primary)]">
-                  <span class="text-xs font-mono">${slot}</span>
+                  <span class="text-xs tabular-nums font-medium">${slot}</span>
                   <span class="text-lg leading-none">+</span>
                   <span class="text-xs">Ledig lomme</span>
                 </button>
@@ -1909,7 +1909,7 @@
         <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span class="font-semibold">${ser.title} · <span class="text-[var(--muted-foreground)] font-normal">${ser.metal}, Ø ${ser.diameter} mm, ${ser.weight} (${ser.nmRef})</span></span>
-            <span class="font-mono font-semibold text-[var(--primary)]">${ownedYears} / ${ser.years.length} årganger (${pct} %) · Mangler ${missingYears}</span>
+            <span class="tabular-nums font-semibold text-[var(--primary)]">${ownedYears} / ${ser.years.length} årganger (${pct} %) · Mangler ${missingYears}</span>
           </div>
           <div class="w-full h-2 bg-[var(--secondary)] rounded-full overflow-hidden">
             <div class="h-full bg-[var(--primary)] transition-all duration-300" style="width:${pct}%"></div>
@@ -1936,7 +1936,7 @@
               }" title="${rareNote ? esc(rareNote) : ''}">
                 <button type="button" data-action="tick-year" data-series="${ser.id}" data-year="${y}"
                   class="w-full text-center space-y-0.5 focus:outline-none">
-                  <div class="text-sm font-mono font-bold ${owned ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">
+                  <div class="text-sm tabular-nums font-bold ${owned ? 'text-[var(--foreground)]' : 'text-[var(--muted-foreground)]'}">
                     ${y}${rareNote ? '<span class="text-[var(--warning)] ml-0.5">★</span>' : ''}
                   </div>
                   <div class="text-xs font-medium ${owned ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">
@@ -1980,7 +1980,7 @@
         <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 flex flex-col items-center gap-3 text-center">
           <div class="w-full flex items-center justify-between text-xs">
             <span class="font-semibold">${label}</span>
-            ${dataUrl ? `<button type="button" data-action="clear-photo" data-side="${side}" class="text-[var(--muted-foreground)] hover:text-[var(--error)]">Fjern ✕</button>` : `<span class="text-[var(--muted-foreground)] font-mono">${side === 'obv' ? 'Steg 1/2' : 'Steg 2/2'}</span>`}
+            ${dataUrl ? `<button type="button" data-action="clear-photo" data-side="${side}" class="text-[var(--muted-foreground)] hover:text-[var(--error)]">Fjern ✕</button>` : `<span class="text-[var(--muted-foreground)] tabular-nums">${side === 'obv' ? 'Steg 1/2' : 'Steg 2/2'}</span>`}
           </div>
           <div class="coin-stage w-32 h-32 rounded-full flex items-center justify-center">
             ${dataUrl ? `
@@ -2013,11 +2013,11 @@
           <!-- 2-Step Camera Progress & Flash-free Guidance (Design Manual 5.2) -->
           <div class="flex flex-wrap items-center justify-between gap-2 text-xs bg-[var(--background)] border border-[var(--border)] rounded-xl px-3.5 py-2.5">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded-full font-mono font-semibold ${step1Done ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--foreground)]'}">
+              <span class="px-2 py-0.5 rounded-full tabular-nums font-semibold ${step1Done ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--foreground)]'}">
                 1/2 Forside ${step1Done ? '✓' : ''}
               </span>
               <span class="text-[var(--muted-foreground)]">→</span>
-              <span class="px-2 py-0.5 rounded-full font-mono font-semibold ${step2Done ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--muted-foreground)]'}">
+              <span class="px-2 py-0.5 rounded-full tabular-nums font-semibold ${step2Done ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--secondary)] text-[var(--muted-foreground)]'}">
                 2/2 Bakside ${step2Done ? '✓' : ''}
               </span>
               <span class="text-[var(--muted-foreground)]">· Legg mynten på mørkt, matt underlag ved et vindu uten direkte sol (slå av blitz).</span>
@@ -2082,7 +2082,7 @@
                   </div>
                   <h3 class="text-base font-semibold mt-0.5">${esc(res.denom)} · ${esc(res.year)} · ${esc(res.country || 'Norge')}</h3>
                 </div>
-                <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--success)]">
+                <span class="text-xs tabular-nums font-semibold px-2.5 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--success)]">
                   Treffsikkerhet: ${res.confidence_pct || 94} %
                 </span>
               </div>
@@ -2104,35 +2104,35 @@
                     ${res.candidates.map((c, idx) => `
                       <button type="button" data-action="pick-candidate" data-idx="${idx}"
                         class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]">
-                        ${esc(c.label)} <span class="font-mono text-[var(--muted-foreground)]">(${c.confidence}%)</span>
+                        ${esc(c.label)} <span class="tabular-nums text-[var(--muted-foreground)]">(${c.confidence}%)</span>
                       </button>
                     `).join('')}
                   </div>
                 </div>
               ` : ''}
 
-              <div class="mob-2col grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-mono tabular-nums">
+              <div class="mob-2col grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs tabular-nums">
                 <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5">
-                  <span class="text-[var(--muted-foreground)] block font-sans">${isJunior ? 'AI-forslag (tilstand)' : 'AI-forslag (usikkerhetsspenn)'}</span>
+                  <span class="text-[var(--muted-foreground)] block">${isJunior ? 'AI-forslag (tilstand)' : 'AI-forslag (usikkerhetsspenn)'}</span>
                   <strong>${isJunior ? esc(juniorConditionLabel(res.ai_grade)) : `${esc(res.ai_grade)} (${esc(gradeUncertaintySpan(res.ai_grade))})`}</strong>
                 </div>
                 <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5">
-                  <span class="text-[var(--muted-foreground)] block font-sans">Metall &amp; mål</span>
+                  <span class="text-[var(--muted-foreground)] block">Metall &amp; mål</span>
                   <strong>${esc(res.metal || 'Koppernikkel')}${res.diameter_mm ? ` · Ø ${esc(res.diameter_mm)} mm` : ''}</strong>
                 </div>
                 ${!isJunior ? `
                   <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5">
-                    <span class="text-[var(--muted-foreground)] block font-sans">Auksjonsspenn</span>
+                    <span class="text-[var(--muted-foreground)] block">Auksjonsspenn</span>
                     <strong class="text-[var(--primary)]">${esc(res.value_range_nok || formatValueNok(res.est_value_nok))}</strong>
                   </div>
                   <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5">
-                    <span class="text-[var(--muted-foreground)] block font-sans">Smelteverdi</span>
+                    <span class="text-[var(--muted-foreground)] block">Smelteverdi</span>
                     <strong>${esc(res.melt_value_nok || 'Ikke edelmetall')}</strong>
                   </div>
                 ` : `
                   <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5 col-span-2">
-                    <span class="text-[var(--muted-foreground)] block font-sans">Tidsmaskin &amp; Historie</span>
-                    <strong class="font-sans">${esc(res.history || 'Norsk historisk mynt')}</strong>
+                    <span class="text-[var(--muted-foreground)] block">Tidsmaskin &amp; Historie</span>
+                    <strong>${esc(res.history || 'Norsk historisk mynt')}</strong>
                   </div>
                 `}
               </div>
@@ -2148,7 +2148,7 @@
                 </label>
                 <label class="space-y-1 block">
                   <span class="text-[var(--muted-foreground)]">Årstall</span>
-                  <input type="number" value="${esc(res.year)}" data-action="edit-ai-field" data-field="year" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono" />
+                  <input type="number" value="${esc(res.year)}" data-action="edit-ai-field" data-field="year" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] tabular-nums" />
                 </label>
                 <label class="space-y-1 block">
                   <span class="text-[var(--muted-foreground)]">${isJunior ? 'Din vurdering (tilstand)' : 'Din bekreftede grad'}</span>
@@ -2247,7 +2247,7 @@
                       ${c.imgKey && getImg(c.imgKey) ? `<img src="${getImg(c.imgKey)}" alt="" class="w-9 h-9 object-contain coin-img shrink-0" />` : ''}
                       <div class="min-w-0 flex-1">
                         <div class="text-xs font-semibold truncate">${esc(c.denom)} ${esc(c.year)}</div>
-                        <div class="text-xs font-mono ${sure ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">
+                        <div class="text-xs tabular-nums ${sure ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">
                           ${c.confidence_pct}% ${sure ? '· Trygg ✓' : '· Sjekk årstall!'}
                         </div>
                       </div>
@@ -2423,12 +2423,12 @@
                         <th class="py-1 pr-2">Valør</th><th class="py-1 pr-2">År</th><th class="py-1 pr-2">Regent</th><th class="py-1 pr-2">Grad</th><th class="py-1">Verdi</th>
                       </tr>
                     </thead>
-                    <tbody class="font-mono tabular-nums">
+                    <tbody class="tabular-nums">
                       ${cd.rows.slice(0, 8).map(r => `
                         <tr class="border-b border-[var(--border)]">
-                          <td class="py-1 pr-2 font-sans font-medium">${esc(r.denom)}</td>
+                          <td class="py-1 pr-2 font-medium">${esc(r.denom)}</td>
                           <td class="py-1 pr-2">${esc(r.year)}</td>
-                          <td class="py-1 pr-2 font-sans">${esc(r.regent)}</td>
+                          <td class="py-1 pr-2">${esc(r.regent)}</td>
                           <td class="py-1 pr-2">${esc(r.grade)}</td>
                           <td class="py-1">${formatValueNok(r.estValue)}</td>
                         </tr>
@@ -2577,13 +2577,13 @@
                   ${['20 Kroner', '5 Kroner', '2 Kroner', '1 Krone', '50 Øre', '10 Øre', '5 Øre', '2 Øre'].map(d => `<option value="${d}" ${state.wishDraft.denom===d?'selected':''}>${d}</option>`).join('')}
                 </select>
                 <input id="wish-year" type="number" value="${esc(state.wishDraft.year)}" data-action="edit-wish-draft" data-field="year"
-                  placeholder="År" class="px-2.5 py-1.5 rounded-lg font-mono bg-[var(--card)] border border-[var(--border)]" />
+                  placeholder="År" class="px-2.5 py-1.5 rounded-lg tabular-nums bg-[var(--card)] border border-[var(--border)]" />
                 ${!isJunior ? `
                   <select id="wish-grade" data-action="edit-wish-draft" data-field="minGrade" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
                     ${GRADES.map(g => `<option value="${g}" ${state.wishDraft.minGrade===g?'selected':''}>Min. grad ${g}</option>`).join('')}
                   </select>
                   <input id="wish-maxprice" type="number" value="${esc(state.wishDraft.maxPrice)}" data-action="edit-wish-draft" data-field="maxPrice"
-                    placeholder="Maks kr" class="px-2.5 py-1.5 rounded-lg font-mono bg-[var(--card)] border border-[var(--border)]" />
+                    placeholder="Maks kr" class="px-2.5 py-1.5 rounded-lg tabular-nums bg-[var(--card)] border border-[var(--border)]" />
                 ` : ''}
               </div>
               <div class="flex flex-col sm:flex-row gap-2">
@@ -2599,9 +2599,9 @@
                 <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                   <div class="min-w-0 space-y-0.5">
                     <div class="font-semibold">
-                      ${esc(w.denom)} · <span class="font-mono">${esc(w.year)}</span>
+                      ${esc(w.denom)} · <span class="tabular-nums">${esc(w.year)}</span>
                       ${!isJunior && w.minGrade ? `<span class="text-[var(--muted-foreground)] font-normal">· Min. grad ${esc(w.minGrade)}</span>` : ''}
-                      ${!isJunior && Number(w.maxPrice) > 0 ? `<span class="font-mono text-[var(--primary)]">· Maks ${Number(w.maxPrice)} kr</span>` : ''}
+                      ${!isJunior && Number(w.maxPrice) > 0 ? `<span class="tabular-nums text-[var(--primary)]">· Maks ${Number(w.maxPrice)} kr</span>` : ''}
                     </div>
                     ${w.note ? `<div class="text-[var(--muted-foreground)]">${esc(w.note)}</div>` : ''}
                   </div>
@@ -2628,7 +2628,7 @@
                   <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-2.5">
                     <div class="flex items-center justify-between text-xs gap-2">
                       <span class="font-semibold truncate">${esc(ser.title)}</span>
-                      <span class="font-mono text-[var(--primary)] shrink-0">${pct}% · ${ser.years.length - miss.length}/${ser.years.length}</span>
+                      <span class="tabular-nums font-medium text-[var(--primary)] shrink-0">${pct}% · ${ser.years.length - miss.length}/${ser.years.length}</span>
                     </div>
                     <div class="w-full h-1.5 bg-[var(--secondary)] rounded-full overflow-hidden">
                       <div class="h-full bg-[var(--primary)]" style="width:${pct}%"></div>
@@ -2645,18 +2645,18 @@
                               class="flex flex-col items-center gap-1 p-1 rounded-xl bg-[var(--card)] border border-[var(--primary)] transition hover:opacity-90">
                               ${imgSrc
                                 ? `<img src="${imgSrc}" alt="${y}" class="w-10 h-10 rounded-full object-contain coin-img" />`
-                                : `<span class="w-10 h-10 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-xs font-mono font-bold">✓</span>`}
-                              <span class="text-[11px] font-mono font-bold text-[var(--primary)]">${y}${isRare ? '★' : ''}</span>
+                                : `<span class="w-10 h-10 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center text-xs font-bold">✓</span>`}
+                              <span class="text-[11px] tabular-nums font-bold text-[var(--primary)]">${y}${isRare ? '★' : ''}</span>
                             </button>
                           `;
                         }
                         return `
                           <div class="flex flex-col items-center gap-1 p-1 rounded-xl bg-[var(--card)] border border-[var(--border)]">
                             <button type="button" data-action="tick-missing-year" data-series="${ser.id}" data-year="${y}" title="Huk av ${esc(ser.denom)} ${y} som funnet!"
-                              class="coin-silhouette w-10 h-10 text-[11px] font-mono font-semibold hover:border-[var(--primary)] hover:text-[var(--primary)] transition">
+                              class="coin-silhouette w-10 h-10 text-[11px] tabular-nums font-semibold hover:border-[var(--primary)] hover:text-[var(--primary)] transition">
                               ${String(y).slice(-2)}${isRare ? '★' : ''}
                             </button>
-                            <div class="flex items-center gap-1 text-[11px] font-mono">
+                            <div class="flex items-center gap-1 text-[11px] tabular-nums">
                               <button type="button" data-action="tick-missing-year" data-series="${ser.id}" data-year="${y}" class="text-[var(--muted-foreground)] hover:text-[var(--primary)]">${y}</button>
                               <button type="button" data-action="wish-missing-year" data-series="${ser.id}" data-year="${y}" title="Legg på ønskeliste" class="text-[var(--muted-foreground)] hover:text-[var(--primary)]">♡</button>
                             </div>
@@ -2719,7 +2719,7 @@
                     ? 'bg-[var(--secondary)] border-[var(--primary)]'
                     : 'bg-[var(--background)] border-[var(--border)] hover:bg-[var(--secondary)]'
                 }">
-                <div class="text-xs font-mono text-[var(--primary)]">${k.span}</div>
+                <div class="text-xs tabular-nums font-medium text-[var(--primary)]">${k.span}</div>
                 <div class="text-sm font-semibold mt-0.5">${k.name}</div>
                 <div class="text-xs text-[var(--muted-foreground)] mt-1">Du har <strong>${kingCounts[k.key]}</strong> mynter</div>
               </button>
@@ -2729,7 +2729,7 @@
           <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2.5 text-xs">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <strong class="text-sm">${activeKing.name} (${activeKing.span})</strong>
-              <span class="font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${kingCounts[activeKing.key]} i din skattkiste</span>
+              <span class="tabular-nums font-medium px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">${kingCounts[activeKing.key]} i din skattkiste</span>
             </div>
             <p class="text-[var(--muted-foreground)] leading-relaxed">${activeKing.intro}</p>
             <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-1">
@@ -2749,7 +2749,7 @@
                 <p class="text-xs text-[var(--muted-foreground)]">Test hva du kan om norske mynter!</p>
               </div>
               <div class="flex items-center gap-2">
-                <span class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-[var(--secondary)]">${quizCorrect} / ${JUNIOR_QUIZ.length} riktige</span>
+                <span class="text-xs tabular-nums font-semibold px-2.5 py-1 rounded-lg bg-[var(--secondary)]">${quizCorrect} / ${JUNIOR_QUIZ.length} riktige</span>
                 ${quizAnswered > 0 ? `<button type="button" data-action="reset-quiz" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Nullstill</button>` : ''}
               </div>
             </div>
@@ -2796,7 +2796,7 @@
                     <div class="font-semibold">${b.title}</div>
                     <div class="text-[var(--muted-foreground)]">${b.desc}</div>
                   </div>
-                  <span class="font-mono font-semibold shrink-0 px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] ${b.unlocked ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">
+                  <span class="font-semibold shrink-0 px-2 py-1 rounded-lg bg-[var(--card)] border border-[var(--border)] ${b.unlocked ? 'text-[var(--success)]' : 'text-[var(--muted-foreground)]'}">
                     ${b.unlocked ? 'Oppdaget ✓' : 'Låst'}
                   </span>
                 </div>
@@ -2907,7 +2907,7 @@
               <h2 class="text-base font-semibold">Live Bytte-radar</h2>
               <p class="text-xs text-[var(--muted-foreground)]">Kryss-sjekker dine dubletter/byttemynter mot mangellistene til Arve, TG, Jøran og norske samlerlag.</p>
             </div>
-            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-[var(--secondary)]">${tradeMatches.length} treff funnet</span>
+            <span class="text-xs tabular-nums font-medium px-2.5 py-1 rounded-lg bg-[var(--secondary)]">${tradeMatches.length} treff funnet</span>
           </div>
 
           <div class="mob-1col grid grid-cols-1 lg:grid-cols-2 gap-3">
@@ -2970,7 +2970,7 @@
                 <div class="flex items-center gap-2.5 min-w-0">
                   ${coinVisual(item, 'w-10 h-10', false)}
                   <div class="min-w-0">
-                    <div class="font-semibold">${esc(item.denom)} · ${esc(item.year)} <span class="font-mono text-[var(--muted-foreground)]">(${esc(item.uid)})</span></div>
+                    <div class="font-semibold">${esc(item.denom)} · ${esc(item.year)} <span class="font-mono text-[11px] tracking-wide text-[var(--muted-foreground)]">(${esc(item.uid)})</span></div>
                     <div class="text-[var(--muted-foreground)]">Grad ${esc(item.grade)} · Veiledende: ${formatValueNok(item.estValue)}</div>
                   </div>
                 </div>
@@ -2999,7 +2999,7 @@
               <h3 class="text-sm font-semibold">Utstyr &amp; Norske Samlerpartnere</h3>
               <p class="text-xs text-[var(--muted-foreground)]">Anbefalt oppsett for skarpe myntbilder og trygg oppbevaring.</p>
             </div>
-            <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--secondary)]">Partnerkonsept</span>
+            <span class="text-xs font-medium px-2 py-0.5 rounded bg-[var(--secondary)]">Partnerkonsept</span>
           </div>
           <div class="mob-1col grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1">
@@ -3045,13 +3045,13 @@
         <section class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div class="text-xs font-mono text-[var(--primary)] font-semibold">MIN SIDE · PROFIL &amp; NIVÅ</div>
+              <div class="text-[11px] uppercase tracking-[0.08em] text-[var(--primary)] font-semibold">MIN SIDE · PROFIL &amp; NIVÅ</div>
               <h2 class="text-base font-semibold mt-0.5">${esc(TEST_ACCOUNTS[state.activeUser].fullName)} · Nivå: ${esc(tierMeta.label)}</h2>
               <p class="text-xs text-[var(--muted-foreground)]">
                 ${esc(tierMeta.tagline)} Du kan når som helst oppgradere eller tilpasse plattformnivået ditt her.
               </p>
             </div>
-            <span class="text-xs font-mono px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] font-semibold">
+            <span class="text-xs px-3 py-1.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] font-semibold">
               Aktivt nivå: ${esc(tierMeta.label)}
             </span>
           </div>
@@ -3149,13 +3149,13 @@
             <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-2 text-xs">
               <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
                 <span class="font-semibold">Forsikringssammendrag (${esc(TEST_ACCOUNTS[state.activeUser].fullName)})</span>
-                <span class="font-mono text-[var(--muted-foreground)]">Dato: ${new Date().toLocaleDateString('nb-NO')}</span>
+                <span class="tabular-nums text-[var(--muted-foreground)]">Dato: ${new Date().toLocaleDateString('nb-NO')}</span>
               </div>
-              <div class="mob-2col grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono tabular-nums">
-                <div><span class="text-[var(--muted-foreground)] block font-sans">Mynter i katalog</span><strong>${st.total} stk</strong></div>
-                <div><span class="text-[var(--muted-foreground)] block font-sans">Album / Skrin</span><strong>${st.albums} stk</strong></div>
-                <div><span class="text-[var(--muted-foreground)] block font-sans">Estimert samlerverdi</span><strong class="text-[var(--primary)]">${st.totalVal.toLocaleString('nb-NO')} kr</strong></div>
-                <div><span class="text-[var(--muted-foreground)] block font-sans">Gull/sølv smelteverdi</span><strong id="insurance-melt-total">${st.totalMelt > 0 ? st.totalMelt.toLocaleString('nb-NO') + ' kr' : 'Ikke edelmetall'}</strong></div>
+              <div class="mob-2col grid grid-cols-2 sm:grid-cols-4 gap-2 tabular-nums">
+                <div><span class="text-[var(--muted-foreground)] block">Mynter i katalog</span><strong>${st.total} stk</strong></div>
+                <div><span class="text-[var(--muted-foreground)] block">Album / Skrin</span><strong>${st.albums} stk</strong></div>
+                <div><span class="text-[var(--muted-foreground)] block">Estimert samlerverdi</span><strong class="text-[var(--primary)]">${st.totalVal.toLocaleString('nb-NO')} kr</strong></div>
+                <div><span class="text-[var(--muted-foreground)] block">Gull/sølv smelteverdi</span><strong id="insurance-melt-total">${st.totalMelt > 0 ? st.totalMelt.toLocaleString('nb-NO') + ' kr' : 'Ikke edelmetall'}</strong></div>
               </div>
             </div>
           ` : ''}
@@ -3181,7 +3181,7 @@
                 <h3 class="text-sm font-semibold">Edelmetall- &amp; Smelteverdi-kalkulator (Gull / Sølv)</h3>
                 <p class="text-xs text-[var(--muted-foreground)]">Juster spotpris per gram rent metall (NOK/g) — oppdaterer umiddelbart gullet og sølvet i samlingen din.</p>
               </div>
-              <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--primary)] font-semibold">Proff-verktøy</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--primary)] font-semibold">Proff-verktøy</span>
             </div>
             <div class="mob-1col grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
               <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3.5 space-y-2.5">
@@ -3190,16 +3190,16 @@
                   <label class="space-y-1 block">
                     <span class="text-[var(--muted-foreground)]">Sølv (NOK/g)</span>
                     <input id="spot-silver" type="number" step="0.5" value="${state.spotPrices.silverNokPerG}" data-action="edit-spot" data-metal="silver"
-                      class="w-full px-2.5 py-1.5 rounded-lg font-mono bg-[var(--card)] border border-[var(--border)]" />
+                      class="w-full px-2.5 py-1.5 rounded-lg tabular-nums bg-[var(--card)] border border-[var(--border)]" />
                   </label>
                   <label class="space-y-1 block">
                     <span class="text-[var(--muted-foreground)]">Gull (NOK/g)</span>
                     <input id="spot-gold" type="number" step="10" value="${state.spotPrices.goldNokPerG}" data-action="edit-spot" data-metal="gold"
-                      class="w-full px-2.5 py-1.5 rounded-lg font-mono bg-[var(--card)] border border-[var(--border)]" />
+                      class="w-full px-2.5 py-1.5 rounded-lg tabular-nums bg-[var(--card)] border border-[var(--border)]" />
                   </label>
                 </div>
                 <div class="text-[var(--muted-foreground)]">
-                  Samlet gull-/sølv-smelteverdi i din samling nå: <strong id="spot-collection-melt" class="font-mono text-[var(--primary)]">${st.totalMelt.toLocaleString('nb-NO')} kr</strong>
+                  Samlet gull-/sølv-smelteverdi i din samling nå: <strong id="spot-collection-melt" class="tabular-nums text-[var(--primary)]">${st.totalMelt.toLocaleString('nb-NO')} kr</strong>
                 </div>
               </div>
 
@@ -3211,8 +3211,8 @@
                     <option value="gold" ${mc.metal==='gold'?'selected':''}>Gull</option>
                   </select>
                   <input type="number" step="0.1" value="${mc.weightG}" data-action="edit-melt-calc" data-field="weightG" aria-label="Bruttovekt gram"
-                    class="px-2.5 py-1.5 rounded-lg font-mono bg-[var(--card)] border border-[var(--border)]" title="Vekt i gram" />
-                  <select data-action="edit-melt-calc" data-field="fineness" class="px-2 py-1.5 rounded-lg font-mono bg-[var(--card)] border border-[var(--border)]">
+                    class="px-2.5 py-1.5 rounded-lg tabular-nums bg-[var(--card)] border border-[var(--border)]" title="Vekt i gram" />
+                  <select data-action="edit-melt-calc" data-field="fineness" class="px-2 py-1.5 rounded-lg tabular-nums bg-[var(--card)] border border-[var(--border)]">
                     <option value="0.999" ${mc.fineness===0.999?'selected':''}>999‰</option>
                     <option value="0.9" ${mc.fineness===0.9?'selected':''}>900‰</option>
                     <option value="0.8" ${mc.fineness===0.8?'selected':''}>800‰</option>
@@ -3222,7 +3222,7 @@
                 </div>
                 <div class="text-xs flex items-center justify-between pt-0.5">
                   <span class="text-[var(--muted-foreground)]">Garantert metallverdi:</span>
-                  <strong id="melt-calc-out" class="font-mono text-sm text-[var(--primary)]">${mcNok.toLocaleString('nb-NO')} kr</strong>
+                  <strong id="melt-calc-out" class="tabular-nums text-sm text-[var(--primary)]">${mcNok.toLocaleString('nb-NO')} kr</strong>
                 </div>
               </div>
             </div>
@@ -3267,8 +3267,8 @@
                           <div class="text-[var(--muted-foreground)]">${esc(s.nmRef)}</div>
                         </td>
                         <td class="py-2 pr-2">${esc(s.metal)} · Ø ${s.diameter} mm · ${esc(s.weight)}</td>
-                        <td class="py-2 pr-2 font-mono">${s.years[0]}–${s.years[s.years.length - 1]}</td>
-                        <td class="py-2 font-mono font-semibold text-[var(--primary)]">${owned}/${s.years.length}</td>
+                        <td class="py-2 pr-2 tabular-nums">${s.years[0]}–${s.years[s.years.length - 1]}</td>
+                        <td class="py-2 tabular-nums font-semibold text-[var(--primary)]">${owned}/${s.years.length}</td>
                       </tr>
                     `;
                   }).join('')}
@@ -3289,7 +3289,7 @@
                   <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
                     <div class="min-w-0">
                       <div class="font-semibold truncate">${esc(t.denom)} ${esc(t.year)}</div>
-                      <div class="font-mono text-[var(--muted-foreground)]">${esc(t.uid)}</div>
+                      <div class="font-mono text-[11px] tracking-wide text-[var(--muted-foreground)]">${esc(t.uid)}</div>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
                       <button type="button" data-action="restore-trash" data-idx="${idx}" class="px-2 py-1 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Gjenopprett ✓</button>
@@ -3307,7 +3307,7 @@
               <p class="text-[var(--muted-foreground)] leading-relaxed">
                 Alt du legger inn lagres lokalt i nettleseren med en gang (null tap uten nett i kjellere og på myntmesser). På mobil kan siden legges rett på hjemskjermen som en egen app.
               </p>
-              <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 font-mono flex items-center justify-between">
+              <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 flex items-center justify-between">
                 <span>Status:</span>
                 <span class="${state.offline ? 'text-[var(--warning)]' : 'text-[var(--success)]'}">${state.offline ? 'Offline messemodus' : 'Online & lagret lokalt ✓'}</span>
               </div>
@@ -3343,7 +3343,7 @@
     card.innerHTML = `
       <div class="flex items-start justify-between gap-3">
         <div>
-          <div class="text-xs font-mono text-[var(--muted-foreground)]">Unik mynt-ID: ${esc(item.uid)} · ${esc(item.series)}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Unik mynt-ID: <span class="font-mono tracking-wide">${esc(item.uid)}</span> · ${esc(item.series)}</div>
           <h2 class="text-lg font-semibold mt-0.5">${esc(item.denom)} · ${esc(item.yearLabel || item.year)}</h2>
         </div>
         <button type="button" data-action="close-modal" class="px-2.5 py-1.5 rounded-lg text-xs border border-[var(--border)] hover:bg-[var(--secondary)]">Lukk ✕</button>
@@ -3355,7 +3355,7 @@
           <div class="flex items-center gap-1">
             ${[1, 2, 4].map(z => `
               <button type="button" data-action="set-modal-zoom" data-val="${z}"
-                class="px-2.5 py-1 rounded-lg font-mono font-semibold border transition ${
+                class="px-2.5 py-1 rounded-lg tabular-nums font-semibold border transition ${
                   zoom === z
                     ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
                     : 'bg-[var(--card)] text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]'
@@ -3372,11 +3372,11 @@
           <div id="modal-lupe-canvas" style="transform: scale(${zoom}); transition: transform 0.2s ease;" class="flex items-center justify-center">
             ${coinVisual(item, 'w-32 h-32', showRev, 128)}
           </div>
-          <span class="absolute top-2 left-2.5 text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+          <span class="absolute top-2 left-2.5 text-[11px] tabular-nums font-medium px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
             ${showRev ? 'Bakside (Revers)' : 'Forside (Advers)'} · ${zoom}×
           </span>
           ${item.diameter ? `
-            <span class="absolute bottom-2 right-2.5 text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+            <span class="absolute bottom-2 right-2.5 text-[11px] tabular-nums font-medium px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
               Ø ${esc(item.diameter)} mm${item.weight ? ` · ${esc(item.weight)}` : ''}
             </span>
           ` : ''}
@@ -3425,7 +3425,7 @@
         ${melt.isPrecious ? `
           <div class="bg-[var(--secondary)] border border-[var(--border)] rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
             <span><strong>Edelmetall-gulv:</strong> ${melt.pureGrams} g rent ${melt.metalLabel.toLowerCase()}</span>
-            <span class="font-mono font-semibold text-[var(--primary)]">Smelteverdi: ${melt.nok.toLocaleString('nb-NO')} kr</span>
+            <span class="tabular-nums font-semibold text-[var(--primary)]">Smelteverdi: ${melt.nok.toLocaleString('nb-NO')} kr</span>
           </div>
         ` : ''}
 
@@ -3455,12 +3455,12 @@
           <label class="space-y-1 block">
             <span class="text-[var(--muted-foreground)] font-medium">Estimert samlerverdi (NOK · 0 = Ikke vurdert)</span>
             <input type="number" value="${Number(item.estValue) || 0}" data-action="edit-coin" data-field="estValue"
-              class="w-full px-3 py-2 rounded-xl font-mono bg-[var(--background)] border border-[var(--border)]" />
+              class="w-full px-3 py-2 rounded-xl tabular-nums bg-[var(--background)] border border-[var(--border)]" />
           </label>
           <label class="space-y-1 block">
             <span class="text-[var(--muted-foreground)] font-medium inline-flex items-center gap-1">${lockIconSvg()} Egen kjøpspris (Privat — deles aldri)</span>
             <input type="number" value="${Number(item.buyPrice) || 0}" data-action="edit-coin" data-field="buyPrice"
-              class="w-full px-3 py-2 rounded-xl font-mono bg-[var(--background)] border border-[var(--border)]" />
+              class="w-full px-3 py-2 rounded-xl tabular-nums bg-[var(--background)] border border-[var(--border)]" />
           </label>
         </div>
 
@@ -3508,9 +3508,9 @@
           <td><strong>${esc(item.denom)}</strong> (${esc(item.year)})</td>
           <td>${esc(item.regent)}</td>
           <td>${esc(item.metal)}</td>
-          <td style="font-family:monospace;">${esc(item.grade)}</td>
+          <td style="font-variant-numeric:tabular-nums;">${esc(item.grade)}</td>
           <td>${alb ? `${esc(alb.name.split('·')[0].trim())} ${esc(item.slot || '')}` : 'Innboks'}</td>
-          ${!isJunior ? `<td style="text-align:right;font-family:monospace;">${formatValueNok(item.estValue)}${melt.isPrecious ? `<br><small style="color:#666">Smelt: ${melt.nok} kr</small>` : ''}</td>` : ''}
+          ${!isJunior ? `<td style="text-align:right;font-variant-numeric:tabular-nums;">${formatValueNok(item.estValue)}${melt.isPrecious ? `<br><small style="color:#666">Smelt: ${melt.nok} kr</small>` : ''}</td>` : ''}
         </tr>
       `;
     }).join('');
@@ -3522,7 +3522,7 @@
       .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
       .kpi { border: 1px solid #d6d3cd; border-radius: 8px; padding: 8px 10px; background: #faf9f6; }
       .kpi small { color: #686259; display: block; }
-      .kpi strong { font-size: 15px; font-family: monospace; }
+      .kpi strong { font-size: 15px; font-variant-numeric: tabular-nums; }
       table { width: 100%; border-collapse: collapse; }
       th, td { border-bottom: 1px solid #e3dfd5; padding: 6px 8px; text-align: left; vertical-align: middle; }
       th { background: #f6f4ef; font-weight: 600; }

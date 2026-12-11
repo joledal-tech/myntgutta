@@ -1,5 +1,5 @@
-const CACHE_NAME = 'myntgutta-pwa-v2';
-const PRECACHE_URLS = ['./prototype.html', './manifest.json', './icon.svg'];
+const CACHE_NAME = 'myntgutta-pwa-v3';
+const PRECACHE_URLS = ['./prototype.html', './manifest.json', './icon.svg', './fonts/InterVariable.woff2'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

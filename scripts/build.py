@@ -30,7 +30,7 @@ STANDALONE_HEAD = """<link rel="manifest" href="./manifest.json" />
   <meta name="apple-mobile-web-app-title" content="Myntgutta" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root, html[data-theme="light"] {
@@ -137,17 +137,38 @@ STANDALONE_HEAD = """<link rel="manifest" href="./manifest.json" />
       --primary-foreground: #10171D;
       --link: #F0A854;
     }
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      font-feature-settings: "tnum" 1, "cv05" 1, "zero" 1;
-      font-variant-numeric: tabular-nums;
+    @font-face {
+      font-family: "Inter Local";
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      src: url("./fonts/InterVariable.woff2") format("woff2");
     }
-    h1, h2, h3 {
-      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    body {
+      font-family: "Inter Local", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-optical-sizing: auto;
+      font-feature-settings: "cv05" 1, "cv02" 1, "cv03" 1, "cv04" 1;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, h3, .font-display {
+      font-family: "Plus Jakarta Sans", "Inter Local", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      text-wrap: balance;
+      letter-spacing: -0.02em;
+    }
+    h1 { letter-spacing: -0.025em; line-height: 1.18; }
+    h2 { letter-spacing: -0.022em; line-height: 1.22; }
+    h3 { letter-spacing: -0.015em; line-height: 1.28; }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1, "cv05" 1;
     }
     .font-mono {
       font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-feature-settings: "tnum" 1, "zero" 1;
       font-variant-numeric: tabular-nums;
+      letter-spacing: 0.015em;
     }
   </style>"""
 
